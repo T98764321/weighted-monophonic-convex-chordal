@@ -10,6 +10,10 @@ are tested on every rooted instance.
 from fractions import Fraction
 
 import networkx as nx
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from cdm_general_chordal import (
     picard_maximum_ideal,
