@@ -66,10 +66,10 @@ def exact_rooted_convex_optimum(G, weights, root, forced=()):
     return best_value, best_set
 
 
-def exact_forced_convex_optimum(G, weights, forced):
-    """Enumerate all convex sets containing the nonempty forced set."""
+def exact_forced_convex_optimum(G, weights, forced, root):
+    """Enumerate convex sets containing the forced separator and root dummy."""
     vertices = list(G)
-    required = set(forced)
+    required = set(forced) | {root}
     required_mask = sum(1 << i for i, v in enumerate(vertices) if v in required)
     best_value = None
     best_set = None
@@ -138,15 +138,32 @@ def main():
                 label, reported_value = _compute_arc_label(
                     H, weights, arc, context=context
                 )
-                expected_value, expected_set = exact_forced_convex_optimum(
-                    subgraph, weights, S1
-                )
+                candidate_roots = [
+                    v for v in H
+                    if H.nodes[v].get("cdm_dummy", False)
+                    and v in next(
+                        (K for K in context.get_structure(H)[0]
+                         if S1 <= K <= region and v in K),
+                        set(),
+                    )
+                ]
+                # The label is the best S1-forced rooted solution over
+                # all candidate maximal cliques, not a single root.
+                expected_value = None
+                expected_set = None
+                for candidate_root in candidate_roots:
+                    value, candidate_set = exact_forced_convex_optimum(
+                        subgraph, weights, S1, candidate_root
+                    )
+                    if expected_value is None or value > expected_value:
+                        expected_value, expected_set = value, candidate_set
                 label_value = sum(
                     (Fraction(weights.get(v, 0)) for v in label),
                     Fraction(0),
                 )
                 if (
-                    not S1 <= label
+                    expected_value is None
+                    or not S1 <= label
                     or not label <= region
                     or not is_monophonic_convex(subgraph, label)
                     or label_value != expected_value
