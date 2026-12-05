@@ -8,7 +8,6 @@ are tested on every rooted instance.
 """
 
 from fractions import Fraction
-from itertools import count
 
 import networkx as nx
 
@@ -124,12 +123,12 @@ def main():
 
                 if actual != expected:
                     raise AssertionError(
-                        "PICARD / BRUTE-FORCE MISMATCH\\n"
-                        f"n={n} edges={sorted(G.edges())}\\n"
-                        f"root_clique={sorted(clique)}\\n"
-                        f"weights={weights}\\n"
-                        f"relations={relations}\\n"
-                        f"Picard={actual}, ideal={ideal}\\n"
+                        "PICARD / BRUTE-FORCE MISMATCH\n"
+                        f"n={n} edges={sorted(G.edges())}\n"
+                        f"root_clique={sorted(clique)}\n"
+                        f"weights={weights}\n"
+                        f"relations={relations}\n"
+                        f"Picard={actual}, ideal={ideal}\n"
                         f"brute_force={expected}"
                     )
 
