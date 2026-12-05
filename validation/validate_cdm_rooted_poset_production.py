@@ -2,7 +2,7 @@
 
 The oracle enumerates all simple paths to the dummy root and retains exactly
 the induced paths. The production routine instead uses clique-tree separators
-and full components. Connected chordal graphs with at most five vertices are
+and full components. Connected chordal graphs with at most seven vertices are
 taken from NetworkX's graph atlas.
 """
 
@@ -45,7 +45,7 @@ def main():
 
     for G0 in nx.graph_atlas_g():
         n = len(G0)
-        if n < 2 or n > 5 or not nx.is_connected(G0):
+        if n < 2 or n > 7 or not nx.is_connected(G0):
             continue
         if not nx.is_chordal(G0):
             continue
@@ -68,10 +68,10 @@ def main():
                 missing = expected - actual
                 extra = actual - expected
                 raise AssertionError(
-                    "ROOTED-POSET MISMATCH\n"
-                    f"n={n} edges={sorted(G.edges())}\n"
-                    f"root_clique={sorted(clique)}\n"
-                    f"missing={sorted(missing, key=str)}\n"
+                    "ROOTED-POSET MISMATCH\\n"
+                    f"n={n} edges={sorted(G.edges())}\\n"
+                    f"root_clique={sorted(clique)}\\n"
+                    f"missing={sorted(missing, key=str)}\\n"
                     f"extra={sorted(extra, key=str)}"
                 )
 
