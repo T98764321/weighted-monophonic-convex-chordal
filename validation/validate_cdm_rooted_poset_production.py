@@ -68,10 +68,10 @@ def main():
                 missing = expected - actual
                 extra = actual - expected
                 raise AssertionError(
-                    "ROOTED-POSET MISMATCH\\n"
-                    f"n={n} edges={sorted(G.edges())}\\n"
-                    f"root_clique={sorted(clique)}\\n"
-                    f"missing={sorted(missing, key=str)}\\n"
+                    "ROOTED-POSET MISMATCH\n"
+                    f"n={n} edges={sorted(G.edges())}\n"
+                    f"root_clique={sorted(clique)}\n"
+                    f"missing={sorted(missing, key=str)}\n"
                     f"extra={sorted(extra, key=str)}"
                 )
 
