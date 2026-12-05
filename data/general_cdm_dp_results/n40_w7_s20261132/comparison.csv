@@ -1,0 +1,2 @@
+id,n,m,components,omega,maximal_cliques,A_size,CDM_value,DP_value,CDM_time,DP_time,speedup_CDM_over_DP,contractions,picard_calls,structure_builds,rooted_poset_builds,label_cache_hits,label_cache_misses,objective_verified,weight_verified,convexity_verified
+chordal_0001,40,97,1,7,25,19,124,124,0.21027374302502722,0.008472157001961023,24.81938696088326,30,53,17,45,20,10,True,True,True

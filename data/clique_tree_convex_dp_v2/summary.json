@@ -1,0 +1,43 @@
+{
+  "seed": 20261128,
+  "max_n_exhaustive": 5,
+  "random_trials_requested": 100,
+  "random_trials_passed": 100,
+  "total_labeled_graphs": 1099,
+  "total_chordal_graphs": 894,
+  "total_dp_bruteforce_comparisons": 10828,
+  "exhaustive_summary": [
+    {
+      "n": 1,
+      "all_labeled_graphs": 1,
+      "chordal_graphs": 1,
+      "comparisons": 12
+    },
+    {
+      "n": 2,
+      "all_labeled_graphs": 2,
+      "chordal_graphs": 2,
+      "comparisons": 24
+    },
+    {
+      "n": 3,
+      "all_labeled_graphs": 8,
+      "chordal_graphs": 8,
+      "comparisons": 96
+    },
+    {
+      "n": 4,
+      "all_labeled_graphs": 64,
+      "chordal_graphs": 61,
+      "comparisons": 732
+    },
+    {
+      "n": 5,
+      "all_labeled_graphs": 1024,
+      "chordal_graphs": 822,
+      "comparisons": 9864
+    }
+  ],
+  "elapsed_seconds": 15.364629745483398,
+  "status": "PASS"
+}

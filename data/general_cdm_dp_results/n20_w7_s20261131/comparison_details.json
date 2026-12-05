@@ -1,0 +1,66 @@
+[
+  {
+    "id": "chordal_0001",
+    "n": 20,
+    "m": 33,
+    "components": 1,
+    "omega": 4,
+    "maximal_cliques": 14,
+    "A_size": 10,
+    "CDM_value": "54",
+    "DP_value": "54",
+    "CDM_time": 0.06116746400948614,
+    "DP_time": 0.00235432805493474,
+    "speedup_CDM_over_DP": 25.980858479461837,
+    "contractions": 29,
+    "picard_calls": 31,
+    "structure_builds": 12,
+    "rooted_poset_builds": 27,
+    "label_cache_hits": 23,
+    "label_cache_misses": 6,
+    "objective_verified": true,
+    "weight_verified": true,
+    "convexity_verified": true,
+    "CDM_solution": [
+      "v0",
+      "v1",
+      "v10",
+      "v11",
+      "v13",
+      "v14",
+      "v17",
+      "v19",
+      "v2",
+      "v3",
+      "v4",
+      "v5",
+      "v6",
+      "v7",
+      "v9"
+    ],
+    "DP_profile": {
+      "0": "12",
+      "1": "17",
+      "2": "22",
+      "3": "31",
+      "4": "38",
+      "5": "45",
+      "6": "50",
+      "7": "54",
+      "8": "54",
+      "9": "54",
+      "10": "53"
+    },
+    "CDM_diagnostics": "[{'component': {'v9', 'v7', 'v17', 'v14', 'v15', 'v0', 'v8', 'v2', 'v4', 'v13', 'v18', 'v16', 'v1', 'v6', 'v3', 'v12', 'v19', 'v11', 'v5', 'v10'}, 'value': Fraction(54, 1), 'solution': {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}, 'root_results': [((('CDM_DUMMY', 2), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 1), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v14', 'v17', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 3), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 0), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 12), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 13), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 10), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 11), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 7), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 4), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 8), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 5), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 6), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'}), ((('CDM_DUMMY', 9), 0), Fraction(54, 1), {'v9', 'v4', 'v13', 'v1', 'v7', 'v17', 'v14', 'v6', 'v0', 'v3', 'v19', 'v11', 'v5', 'v2', 'v10'})]}]",
+    "component_stats": [
+      {
+        "structure_builds": 12,
+        "rooted_poset_builds": 27,
+        "label_cache_hits": 23,
+        "label_cache_misses": 6,
+        "picard_calls": 31,
+        "contractions": 29
+      }
+    ]
+  }
+]

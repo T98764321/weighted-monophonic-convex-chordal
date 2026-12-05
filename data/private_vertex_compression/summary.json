@@ -1,0 +1,8 @@
+{
+  "seed": 20261130,
+  "small_profile_checks_passed": 90,
+  "benchmark_cases_passed": 36,
+  "all_complete_profiles_match": true,
+  "profile_checks_csv": "data/private_vertex_compression/profile_checks.csv",
+  "benchmark_csv": "data/private_vertex_compression/benchmark.csv"
+}

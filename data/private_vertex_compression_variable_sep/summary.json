@@ -1,0 +1,15 @@
+{
+  "seed": 20261201,
+  "cases": 96,
+  "all_complete_profiles_match": true,
+  "mean_speedup_old_over_new": 1.508200712840873,
+  "median_speedup_old_over_new": 1.5017376126130164,
+  "min_speedup_old_over_new": 0.8265023594373969,
+  "max_speedup_old_over_new": 2.3080456908207077,
+  "mean_beta_over_omega": 0.9927083333333333,
+  "min_beta_over_omega": 0.8,
+  "max_beta_over_omega": 1.0,
+  "cases_with_beta_below_omega": 4,
+  "cases_faster_than_v2": 95,
+  "csv": "data/private_vertex_compression_variable_sep/variable_separator_benchmark.csv"
+}

@@ -1,0 +1,237 @@
+{
+  "max_n": 6,
+  "graph_limit_per_n": 0,
+  "elapsed_seconds": 28.639,
+  "totals": {
+    "graphs": 13883,
+    "roots": 51625,
+    "no_blocking_roots": 47305,
+    "verified_roots": 47305,
+    "blocking_roots": 4320
+  },
+  "by_n": {
+    "2": {
+      "graphs": 1,
+      "roots": 1,
+      "no_blocking_roots": 1,
+      "verified_roots": 1,
+      "metrics": {
+        "width": {
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "forest_count": null
+        },
+        "height": {
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "forest_count": null
+        },
+        "max_degree": {
+          "min": 2,
+          "median": 2,
+          "max": 2,
+          "forest_count": null
+        },
+        "components": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        },
+        "treewidth_min_fill": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        }
+      }
+    },
+    "3": {
+      "graphs": 4,
+      "roots": 7,
+      "no_blocking_roots": 7,
+      "verified_roots": 7,
+      "metrics": {
+        "width": {
+          "min": 3,
+          "median": 3,
+          "max": 3,
+          "forest_count": null
+        },
+        "height": {
+          "min": 2,
+          "median": 3,
+          "max": 3,
+          "forest_count": null
+        },
+        "max_degree": {
+          "min": 3,
+          "median": 3,
+          "max": 3,
+          "forest_count": null
+        },
+        "components": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        },
+        "treewidth_min_fill": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        }
+      }
+    },
+    "4": {
+      "graphs": 35,
+      "roots": 85,
+      "no_blocking_roots": 85,
+      "verified_roots": 85,
+      "metrics": {
+        "width": {
+          "min": 3,
+          "median": 4,
+          "max": 5,
+          "forest_count": null
+        },
+        "height": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "forest_count": null
+        },
+        "max_degree": {
+          "min": 3,
+          "median": 3,
+          "max": 5,
+          "forest_count": null
+        },
+        "components": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        },
+        "treewidth_min_fill": {
+          "min": 1,
+          "median": 1,
+          "max": 2,
+          "forest_count": null
+        }
+      }
+    },
+    "5": {
+      "graphs": 541,
+      "roots": 1671,
+      "no_blocking_roots": 1611,
+      "verified_roots": 1611,
+      "blocking_roots": 60,
+      "metrics": {
+        "width": {
+          "min": 4,
+          "median": 5,
+          "max": 7,
+          "forest_count": null
+        },
+        "height": {
+          "min": 2,
+          "median": 4,
+          "max": 5,
+          "forest_count": null
+        },
+        "max_degree": {
+          "min": 3,
+          "median": 4,
+          "max": 7,
+          "forest_count": null
+        },
+        "components": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        },
+        "treewidth_min_fill": {
+          "min": 1,
+          "median": 1,
+          "max": 3,
+          "forest_count": null
+        }
+      }
+    },
+    "6": {
+      "graphs": 13302,
+      "roots": 49861,
+      "no_blocking_roots": 45601,
+      "verified_roots": 45601,
+      "blocking_roots": 4260,
+      "metrics": {
+        "width": {
+          "min": 4,
+          "median": 6,
+          "max": 9,
+          "forest_count": null
+        },
+        "height": {
+          "min": 2,
+          "median": 4,
+          "max": 6,
+          "forest_count": null
+        },
+        "max_degree": {
+          "min": 3,
+          "median": 5,
+          "max": 9,
+          "forest_count": null
+        },
+        "components": {
+          "min": 1,
+          "median": 1,
+          "max": 1,
+          "forest_count": null
+        },
+        "treewidth_min_fill": {
+          "min": 1,
+          "median": 2,
+          "max": 4,
+          "forest_count": null
+        }
+      }
+    }
+  },
+  "overall_metrics": {
+    "width": {
+      "min": 2,
+      "median": 6,
+      "max": 9
+    },
+    "height": {
+      "min": 2,
+      "median": 4,
+      "max": 6
+    },
+    "max_degree": {
+      "min": 2,
+      "median": 5,
+      "max": 9
+    },
+    "components": {
+      "min": 1,
+      "median": 1,
+      "max": 1
+    },
+    "treewidth_min_fill": {
+      "min": 1,
+      "median": 2,
+      "max": 4
+    }
+  },
+  "forest_roots": 0,
+  "csv": "data/rooted_poset_structure/rooted_poset_structure.csv",
+  "forest_count": 19103,
+  "forest_fraction": 0.40382623401331785
+}

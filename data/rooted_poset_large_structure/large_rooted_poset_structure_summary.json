@@ -1,0 +1,88 @@
+{
+  "seed": 20261130,
+  "sizes": [
+    10,
+    20,
+    40,
+    80,
+    160
+  ],
+  "omegas": [
+    5,
+    8
+  ],
+  "shapes": [
+    "path",
+    "star",
+    "balanced",
+    "mixed"
+  ],
+  "graphs": 40,
+  "roots": 2480,
+  "roots_without_blocking": 159,
+  "roots_with_blocking": 2321,
+  "errors": [],
+  "valid_posets_analyzed": 159,
+  "elapsed_seconds": 155.534,
+  "max_treewidth_min_fill": 8,
+  "max_treewidth_min_degree": 9,
+  "max_cycle_rank": 1707,
+  "by_shape": {
+    "path": {
+      "roots": 12,
+      "max_tw_fill": 8,
+      "max_tw_degree": 9,
+      "max_cycle_rank": 83
+    },
+    "star": {
+      "roots": 128,
+      "max_tw_fill": 8,
+      "max_tw_degree": 9,
+      "max_cycle_rank": 1707
+    },
+    "balanced": {
+      "roots": 10,
+      "max_tw_fill": 8,
+      "max_tw_degree": 8,
+      "max_cycle_rank": 67
+    },
+    "mixed": {
+      "roots": 9,
+      "max_tw_fill": 7,
+      "max_tw_degree": 7,
+      "max_cycle_rank": 74
+    }
+  },
+  "by_m": {
+    "10": {
+      "roots": 35,
+      "max_tw_fill": 8,
+      "max_tw_degree": 9,
+      "max_cycle_rank": 109
+    },
+    "20": {
+      "roots": 20,
+      "max_tw_fill": 8,
+      "max_tw_degree": 8,
+      "max_cycle_rank": 211
+    },
+    "40": {
+      "roots": 14,
+      "max_tw_fill": 8,
+      "max_tw_degree": 8,
+      "max_cycle_rank": 414
+    },
+    "80": {
+      "roots": 27,
+      "max_tw_fill": 8,
+      "max_tw_degree": 8,
+      "max_cycle_rank": 840
+    },
+    "160": {
+      "roots": 63,
+      "max_tw_fill": 8,
+      "max_tw_degree": 8,
+      "max_cycle_rank": 1707
+    }
+  }
+}
