@@ -94,6 +94,26 @@ The detailed per-instance values and contraction counts were printed by the run 
 
 **Interpretation limit:** CDM/DP agreement is a cross-implementation consistency check, not an independent proof that either method returns a global optimum on these 54 larger instances. The convexity checks establish feasibility of the returned CDM sets, and the contraction-count checks establish reproducibility of that metadata.
 
+### 2.6 Direct convex-set oracle for arc labels and every rooted contraction case
+
+**Script:** `validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py`
+
+This additional test avoids using the rooted-poset correspondence as an oracle for blocking-root cases. It enumerates monophonic-convex sets directly using the component-neighborhood characterization. It checks every tested arc label against the exact optimum among convex sets in the arc region that contain (S_1), considering all eligible dummy roots. It also checks every root-dummy recursive result against the exact optimum among convex sets of the original extended graph that contain that root. The rooted check includes feasibility of the returned set after all contractions have been undone.
+
+Reported run:
+
+- Maximum number of original vertices: **6**
+- Connected chordal graphs: **81**
+- Weighted graph instances: **243**
+- Arc-label instances: **42**
+- Arc-label subsets enumerated: **7,296**
+- Rooted-convex instances: **777**
+- Rooted instances with blocking arcs: **45**
+- Rooted subsets enumerated: **626,856**
+- Result: **PASS**
+
+This is the direct finite-instance check for the previously uncovered blocking-root regime. In particular, the 45 blocking-root cases agreed with direct rooted-convex enumeration. The arc-label check also agreed with the exact forced-convex optimum in all 42 tested label instances.
+
 ## 3. Investigation of the six-vertex diagnostic case
 
 A six-vertex chordal graph initially produced a discrepancy between a recursively contracted rooted solve (value 4) and brute-force optimization over the uncontracted rooted-poset ideals (value 5). The graph had a root with a blocking arc.
@@ -110,11 +130,12 @@ Subsequent checks established:
 
 ## 4. Overall conclusion
 
-All five validation groups reported above passed. The results provide complementary finite computational evidence:
+All six validation groups reported above passed. The results provide complementary finite computational evidence:
 
 - the rooted-poset relation constructor agrees with an independent induced-path definition on the tested rooted graphs;
 - the Picard optimizer agrees with direct enumeration of rooted ideals on the tested cases;
 - the rooted recursive comparison passes throughout its stated no-blocking-arcs domain;
+- direct convex-set enumeration independently checks arc labels and rooted recursive solutions, including 45 tested blocking-root instances;
 - the global CDM solver agrees with direct enumeration on all tested connected chordal atlas graphs up to seven vertices;
 - all 54 archived experimental instances reproduce their CDM/DP objective agreements, returned-set convexity checks, and contraction counts.
 
@@ -130,10 +151,30 @@ python validation/validate_cdm_rooted_picard_oracle.py
 python validation/validate_cdm_recursive_rooted_oracle.py
 python validation/validate_cdm_global_atlas_oracle.py
 python validation/reaudit_cdm_54_archived_instances.py
+python validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py
 ```
 
 The reported results in this record are the outputs supplied during the 2026-12-06 audit session. Re-running the commands is recommended when the implementation, dependencies, or archived inputs change.
 
-## 6. Repository and branch boundary
+## 6. Reference algorithm and implementation correspondence
+
+The reference algorithm is Cardinal, Doignon, and Merckx, “Finding a Maximum-Weight Convex Set in a Chordal Graph,” *Journal of Graph Algorithms and Applications* 23(2), 167–190 (2019), DOI: [10.7155/jgaa.00488](https://doi.org/10.7155/jgaa.00488). The relevant statements are Algorithms 1 and 2 and Theorem 6, in Sections 4.1–4.2.
+
+The implementation correspondence is:
+
+| Reference-paper operation | Production implementation |
+|---|---|
+| (G\\ominus a): (S_1) plus the component of (G-S_1) meeting (S_2-S_1) | `scripts/cdm_general_chordal.py:arc_region` |
+| Identify ((G\\ominus a)-S_1) as (z_a), assign (w(label(a))-w(S_1)), add a dummy on (S_1\\cup\\{z_a\\}) | `scripts/cdm_general_engine.py:_contract_arc` |
+| Detect (K)-blocking arcs and iterate until none remain | `blocking_arcs_for_dummy` and `_solve_rooted` |
+| Solve the remaining rooted instance by Picard's maximum-weight ideal algorithm | `rooted_poset_relations`, `picard_maximum_ideal`, called by `_solve_rooted` |
+| Undo contractions by replacing a selected (z_a) with its stored label | reverse expansion loop at the end of `_solve_rooted` |
+| Compute (label(a)) by checking eligible maximal cliques containing (S_1), forcing (S_1), and maximizing over rooted solutions | `_compute_arc_label` |
+
+The implementation recomputes the clique-separator structure after each contraction rather than maintaining it incrementally. It selects a blocking arc by a deterministic smallest-region rule; the reference algorithm permits selecting a blocking arc in each iteration. The direct rooted-convex oracle above checks the resulting outputs on finite instances, including blocking roots.
+
+The implementation's forced-weight constant is chosen as one more than the sum of absolute weights in the arc-region subproblem. This is sufficient to force every vertex of (S_1) into an optimum because the total possible change in the unforced objective is bounded by that sum. Exact rational weights are converted to integers before the min-cut computation.
+
+## 7. Repository and branch boundary
 
 This report is committed only to `audit/rooted-poset-oracle`. It does not modify `main`, merge the audit branch, or change the repository's visibility. The second-paper repository remains separate from the identifiability-paper repository. No manuscript TEX/PDF files are added by this report.
