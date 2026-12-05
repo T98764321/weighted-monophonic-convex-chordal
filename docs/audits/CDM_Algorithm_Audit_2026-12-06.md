@@ -98,7 +98,7 @@ The detailed per-instance values and contraction counts were printed by the run 
 
 **Script:** `validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py`
 
-This additional test avoids using the rooted-poset correspondence as an oracle for blocking-root cases. It enumerates monophonic-convex sets directly using the component-neighborhood characterization. It checks every tested arc label against the exact optimum among convex sets in the arc region that contain (S_1), considering all eligible dummy roots. It also checks every root-dummy recursive result against the exact optimum among convex sets of the original extended graph that contain that root. The rooted check includes feasibility of the returned set after all contractions have been undone.
+This additional test avoids using the rooted-poset correspondence as an oracle for blocking-root cases. It enumerates monophonic-convex sets directly using the component-neighborhood characterization. It checks every tested arc label against the exact optimum among convex sets in the arc region that contain `S1`, considering all eligible dummy roots. It also checks every root-dummy recursive result against the exact optimum among convex sets of the original extended graph that contain that root. The rooted check includes feasibility of the returned set after all contractions have been undone.
 
 Reported run:
 
@@ -112,7 +112,7 @@ Reported run:
 - Rooted subsets enumerated: **626,856**
 - Result: **PASS**
 
-This is the direct finite-instance check for the previously uncovered blocking-root regime. In particular, the 45 blocking-root cases agreed with direct rooted-convex enumeration. The arc-label check also agreed with the exact forced-convex optimum in all 42 tested label instances.
+This is the direct finite-instance check for the previously uncovered blocking-root regime. In particular, the 45 blocking-root cases agreed with direct rooted-convex enumeration. The arc-label check also agreed with the exact optimum among convex sets containing `S1` in all 42 tested label instances.
 
 ## 3. Investigation of the six-vertex diagnostic case
 
@@ -164,12 +164,12 @@ The implementation correspondence is:
 
 | Reference-paper operation | Production implementation |
 |---|---|
-| (G\\ominus a): (S_1) plus the component of (G-S_1) meeting (S_2-S_1) | `scripts/cdm_general_chordal.py:arc_region` |
-| Identify ((G\\ominus a)-S_1) as (z_a), assign (w(label(a))-w(S_1)), add a dummy on (S_1\\cup\\{z_a\\}) | `scripts/cdm_general_engine.py:_contract_arc` |
-| Detect (K)-blocking arcs and iterate until none remain | `blocking_arcs_for_dummy` and `_solve_rooted` |
+| `G ⊖ a`: `S1` plus the component of `G-S1` meeting `S2-S1` | `scripts/cdm_general_chordal.py:arc_region` |
+| Identify `(G ⊖ a)-S1` as `za`, assign `w(label(a))-w(S1)`, and add a dummy on `S1 ∪ {za}` | `scripts/cdm_general_engine.py:_contract_arc` |
+| Detect `K`-blocking arcs and iterate until none remain | `blocking_arcs_for_dummy` and `_solve_rooted` |
 | Solve the remaining rooted instance by Picard's maximum-weight ideal algorithm | `rooted_poset_relations`, `picard_maximum_ideal`, called by `_solve_rooted` |
-| Undo contractions by replacing a selected (z_a) with its stored label | reverse expansion loop at the end of `_solve_rooted` |
-| Compute (label(a)) by checking eligible maximal cliques containing (S_1), forcing (S_1), and maximizing over rooted solutions | `_compute_arc_label` |
+| Undo contractions by replacing a selected `za` with its stored label | reverse expansion loop at the end of `_solve_rooted` |
+| Compute (label(a)) by checking eligible maximal cliques containing `S1`, forcing (S_1), and maximizing over rooted solutions | `_compute_arc_label` |
 
 The implementation recomputes the clique-separator structure after each contraction rather than maintaining it incrementally. It selects a blocking arc by a deterministic smallest-region rule; the reference algorithm permits selecting a blocking arc in each iteration. The direct rooted-convex oracle above checks the resulting outputs on finite instances, including blocking roots.
 
