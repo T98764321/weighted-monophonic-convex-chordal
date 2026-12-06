@@ -2,11 +2,13 @@
 
 ## Environment
 
-The development environment used for this project:
+The software environment used for the experiments:
 
 - Python 3.10.12
 - NetworkX 3.4.2
 - pytest 9.2.0
+
+All experiments were conducted in a Linux environment running under Windows Subsystem for Linux 2 (WSL2), on a machine equipped with an Intel Core i9-13900K processor (16 physical cores and 32 logical processors) and 32 GiB of memory. Each high-beta rerun instance was executed in an isolated subprocess with an 8-GiB address-space limit imposed through `RLIMIT_AS`. Peak resident memory usage was sampled at 0.05-second intervals.
 
 Install dependencies from the repository root:
 
