@@ -2,8 +2,7 @@
 
 **Date:** 2026-12-06  
 **Repository:** `T98764321/weighted-monophonic-convex-chordal`  
-**Audit branch:** `audit/rooted-poset-oracle`  
-**Production baseline:** the repository's existing implementation; no production algorithm file was changed as part of this audit record.  
+**Production baseline:** the repository's existing implementation.  
 **Status:** all reported validation runs passed.
 
 ## 1. Scope and interpretation
