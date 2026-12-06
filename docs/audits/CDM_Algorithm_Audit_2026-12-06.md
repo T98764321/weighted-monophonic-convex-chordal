@@ -169,11 +169,11 @@ The implementation correspondence is:
 | Detect `K`-blocking arcs and iterate until none remain | `blocking_arcs_for_dummy` and `_solve_rooted` |
 | Solve the remaining rooted instance by Picard's maximum-weight ideal algorithm | `rooted_poset_relations`, `picard_maximum_ideal`, called by `_solve_rooted` |
 | Undo contractions by replacing a selected `za` with its stored label | reverse expansion loop at the end of `_solve_rooted` |
-| Compute (label(a)) by checking eligible maximal cliques containing `S1`, forcing (S_1), and maximizing over rooted solutions | `_compute_arc_label` |
+| Compute `label(a)` by checking eligible maximal cliques containing `S1`, forcing `S1`, and maximizing over rooted solutions | `_compute_arc_label` |
 
 The implementation recomputes the clique-separator structure after each contraction rather than maintaining it incrementally. It selects a blocking arc by a deterministic smallest-region rule; the reference algorithm permits selecting a blocking arc in each iteration. The direct rooted-convex oracle above checks the resulting outputs on finite instances, including blocking roots.
 
-The implementation's forced-weight constant is chosen as one more than the sum of absolute weights in the arc-region subproblem. This is sufficient to force every vertex of (S_1) into an optimum because the total possible change in the unforced objective is bounded by that sum. Exact rational weights are converted to integers before the min-cut computation.
+The implementation's forced-weight constant is chosen as one more than the sum of absolute weights in the arc-region subproblem. This is sufficient to force every vertex of `S1` into an optimum because the total possible change in the unforced objective is bounded by that sum. Exact rational weights are converted to integers before the min-cut computation.
 
 ## 7. Repository and branch boundary
 
