@@ -42,6 +42,21 @@ Run an individual program from the repository root, for example:
 
 Some programs perform exhaustive enumeration and may take substantial time. Inspect their output and exit status. A printed diagnostic summary alone should not be interpreted as a passing assertion.
 
+## CDM implementation audit
+
+The CDM comparison uses an independent implementation of the published Cardinal--Doignon--Merckx procedure. The finite-instance audit record, including the direct convex-set oracle for arc labels and rooted instances with blocking arcs, is maintained in [the CDM algorithm audit](audits/CDM_Algorithm_Audit_2026-12-06.md).
+
+The audit scripts added for this check can be run from the repository root:
+
+    python validation/validate_cdm_rooted_poset_production.py
+    python validation/validate_cdm_rooted_picard_oracle.py
+    python validation/validate_cdm_recursive_rooted_oracle.py
+    python validation/validate_cdm_global_atlas_oracle.py
+    python validation/reaudit_cdm_54_archived_instances.py
+    python validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py
+
+These are bounded computational checks, not a substitute for the published correctness proof on arbitrary chordal graphs. The 54 archived-instance CDM/DP agreement is a cross-implementation consistency check; direct global optimality is established by exhaustive subset enumeration only for the small structured instances described in the paper.
+
 ## Archived data
 
 The data/ directory contains selected records for general chordal instances, CDM/DP comparisons, the 2019 baseline, clique-tree DP comparisons, private-vertex compression, high-beta scaling, and rooted-poset structural experiments.
