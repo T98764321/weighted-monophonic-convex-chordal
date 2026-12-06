@@ -55,7 +55,7 @@ The audit scripts added for this check can be run from the repository root:
     python validation/reaudit_cdm_54_archived_instances.py
     python validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py
 
-These are bounded computational checks, not a substitute for the published correctness proof on arbitrary chordal graphs. The 54 archived-instance CDM/DP agreement is a cross-implementation consistency check; direct global optimality is established by exhaustive subset enumeration only for the small structured instances described in the paper.
+The scripts provide finite-instance checks for the graph families and archived instances described in the audit record. For the 54 archived instances, CDM/DP agreement is a cross-implementation check; direct optimality is established by exhaustive enumeration on the small structured instances described in the paper.
 
 ## Archived data
 
