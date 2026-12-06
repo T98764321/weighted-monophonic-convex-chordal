@@ -18,7 +18,7 @@ Run:
 
     python -m pytest -q
 
-The current pytest suite is a core-module import smoke test. It does not execute all standalone algorithm validation programs.
+The pytest suite checks core-module importability. Algorithm-specific checks are provided in validation/.
 
 ## Standalone validation programs
 
