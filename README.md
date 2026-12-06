@@ -4,6 +4,8 @@ This repository contains the algorithms, experimental scripts, validation progra
 
 **Weighted Monophonic-Convex Optimization on Chordal Graphs via Clique-Tree Dynamic Programming**
 
+The development repository is maintained at <https://github.com/T98764321/weighted-monophonic-convex-chordal>. It is currently private and is intended to become public after the paper is published.
+
 ## Requirements
 
 - Python 3.10 or later
@@ -24,12 +26,12 @@ Install dependencies with:
 
 ## Main implementations
 
-- cdm_general_chordal.py: chordal graph and clique-tree routines
-- cdm_general_engine.py: general-chordal CDM optimization engine
-- verify_clique_tree_convex_dp_v2.py: compact-score clique-tree DP
-- verify_clique_tree_convex_dp_seq.py: sequential clique-tree DP
-- benchmark_private_vertex_compression.py: private-vertex compression experiments
-- verify_private_vertex_compression.py: independent compression verifier
+- scripts/cdm_general_chordal.py: chordal graph and clique-tree routines
+- scripts/cdm_general_engine.py: general-chordal CDM optimization engine
+- scripts/verify_clique_tree_convex_dp_v2.py: compact-score clique-tree DP
+- scripts/verify_clique_tree_convex_dp_seq.py: sequential clique-tree DP
+- scripts/benchmark_private_vertex_compression.py: private-vertex compression experiments
+- scripts/verify_private_vertex_compression.py: independent compression verifier
 
 ## Tests
 
