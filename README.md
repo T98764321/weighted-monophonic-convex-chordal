@@ -4,8 +4,6 @@ This repository contains the algorithms, experimental scripts, validation progra
 
 **Weighted Monophonic-Convex Optimization on Chordal Graphs via Clique-Tree Dynamic Programming**
 
-The development repository is maintained at <https://github.com/T98764321/weighted-monophonic-convex-chordal>. It is currently private and is intended to become public after the paper is published.
-
 ## Requirements
 
 - Python 3.10 or later
@@ -39,7 +37,7 @@ Run the pytest suite from the repository root:
 
     python -m pytest -q
 
-The current pytest suite contains a core-module import smoke test. Its success confirms module importability, not the correctness of every algorithm.
+The pytest suite checks core-module importability; algorithm-specific checks are provided in validation/.
 
 Additional standalone validation programs are preserved in validation/. See docs/reproducibility.md before running them.
 
@@ -51,4 +49,4 @@ Archived results are retained as computational records and are not automatically
 
 ## Performance
 
-Performance measurements depend on the experimental protocol and hardware.
+Runtime depends on the experimental protocol and hardware.
