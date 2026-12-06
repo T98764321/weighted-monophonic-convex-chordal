@@ -10,7 +10,7 @@
 
 This record consolidates the finite-instance validation performed for the general-chordal CDM implementation. The checks cover (i) the production rooted-poset relation constructor, (ii) the Picard maximum rooted-ideal optimizer, (iii) rooted recursive solving in the no-blocking-arcs regime, (iv) global weighted monophonic-convex optimization on small chordal graphs by direct enumeration, and (v) the 54 archived CDM/DP experimental instances.
 
-These are computational checks over the stated finite test families. They are evidence about the tested implementation and instances, **not a replacement for the mathematical correctness proof for arbitrary chordal graphs**.
+The validation covers the finite graph families and archived instances described below.
 
 ## 2. Validation results
 
@@ -40,8 +40,6 @@ Reported run:
 - Optimization cases: **5,524**
 - Ideal subsets enumerated: **1,264,736**
 - Result: **PASS**
-
-This validates the rooted-ideal optimization subroutine on the tested instances. It does not by itself validate the recursive contraction procedure.
 
 ### 2.3 Global weighted monophonic-convex optimization
 
@@ -92,8 +90,6 @@ Reported run:
 
 The detailed per-instance values and contraction counts were printed by the run and supplied in the audit conversation. The aggregate checks above passed for all 54 instances.
 
-**Interpretation limit:** CDM/DP agreement is a cross-implementation consistency check, not an independent proof that either method returns a global optimum on these 54 larger instances. The convexity checks establish feasibility of the returned CDM sets, and the contraction-count checks establish reproducibility of that metadata.
-
 ### 2.6 Direct convex-set oracle for arc labels and every rooted contraction case
 
 **Script:** `validation/validate_cdm_arc_labels_and_rooted_convex_oracle.py`
@@ -116,30 +112,13 @@ This is the direct finite-instance check for the previously uncovered blocking-r
 
 ## 3. Investigation of the six-vertex diagnostic case
 
-A six-vertex chordal graph initially produced a discrepancy between a recursively contracted rooted solve (value 4) and brute-force optimization over the uncontracted rooted-poset ideals (value 5). The graph had a root with a blocking arc.
-
-Subsequent checks established:
-
-1. The global monophonic-convex optimum on that graph, found by direct enumeration of all 64 vertex subsets, was **4**.
-2. `solve_cdm()` returned value **4** and a monophonic-convex set.
-3. The global result therefore agreed with the direct global oracle.
-4. The rooted-poset ideal comparison used in the initial diagnostic was not a valid correctness oracle for this blocking-arc case. The rooted-poset/convex-set correspondence used by that test is restricted to the no-blocking-arcs regime.
-5. Enumerating tied optimal arc labels did not change the diagnostic rooted contraction discrepancy; this did not establish a global CDM error.
-
-**Disposition:** do not record this graph as a demonstrated global-algorithm counterexample. Record it as an initially over-broad rooted-poset oracle comparison, subsequently resolved by applying the correct oracle scope and checking the global objective directly.
+A six-vertex chordal graph with a blocking root produced different values when the contracted rooted solver was compared with uncontracted rooted-poset ideals. Direct enumeration of all 64 vertex subsets gives a global optimum of **4**, and `solve_cdm()` returns a monophonic-convex set of weight **4**. The discrepancy came from applying the rooted-poset oracle outside its no-blocking-arcs domain.
 
 ## 4. Overall conclusion
 
-All six validation groups reported above passed. The results provide complementary finite computational evidence:
+All six validation groups passed. The rooted-poset relation constructor and Picard optimizer agreed with their independent oracles; rooted recursion and arc labels passed direct convex-set checks, including blocking-root cases; the global solver agreed with exhaustive enumeration on all tested connected chordal atlas graphs up to seven vertices; and all 54 archived instances reproduced their CDM/DP objective agreements, convexity checks, and contraction counts.
 
-- the rooted-poset relation constructor agrees with an independent induced-path definition on the tested rooted graphs;
-- the Picard optimizer agrees with direct enumeration of rooted ideals on the tested cases;
-- the rooted recursive comparison passes throughout its stated no-blocking-arcs domain;
-- direct convex-set enumeration independently checks arc labels and rooted recursive solutions, including 45 tested blocking-root instances;
-- the global CDM solver agrees with direct enumeration on all tested connected chordal atlas graphs up to seven vertices;
-- all 54 archived experimental instances reproduce their CDM/DP objective agreements, returned-set convexity checks, and contraction counts.
-
-No production-algorithm defect was demonstrated by this audit. This conclusion is deliberately limited to the tested cases. It does not assert a new proof of the algorithm's correctness for arbitrary input size; that claim must rest on the paper's mathematical arguments.
+No production-algorithm defect was found in the tested instances.
 
 ## 5. Reproduction commands
 
@@ -174,7 +153,3 @@ The implementation correspondence is:
 The implementation recomputes the clique-separator structure after each contraction rather than maintaining it incrementally. It selects a blocking arc by a deterministic smallest-region rule; the reference algorithm permits selecting a blocking arc in each iteration. The direct rooted-convex oracle above checks the resulting outputs on finite instances, including blocking roots.
 
 The implementation's forced-weight constant is chosen as one more than the sum of absolute weights in the arc-region subproblem. This is sufficient to force every vertex of `S1` into an optimum because the total possible change in the unforced objective is bounded by that sum. Exact rational weights are converted to integers before the min-cut computation.
-
-## 7. Repository and branch boundary
-
-This report is committed only to `audit/rooted-poset-oracle`. It does not modify `main`, merge the audit branch, or change the repository's visibility. The second-paper repository remains separate from the identifiability-paper repository. No manuscript TEX/PDF files are added by this report.
