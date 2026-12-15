@@ -2,7 +2,7 @@
 
 ## Environment
 
-The development environment used for this project:
+The project environment used for the experiments:
 
 - Python 3.10.12
 - NetworkX 3.4.2
@@ -18,11 +18,11 @@ Run:
 
     python -m pytest -q
 
-The current pytest suite is a core-module import smoke test. It does not execute all standalone algorithm validation programs.
+The pytest suite checks core-module imports. The standalone programs in validation/ provide additional algorithm checks.
 
 ## Standalone validation programs
 
-The validation/ directory preserves the original validation programs:
+The validation/ directory contains:
 
 - validate_cdm_figure8_labels.py
 - validate_cdm_general_engine.py
@@ -40,7 +40,7 @@ Run an individual program from the repository root, for example:
 
     PYTHONPATH=scripts python validation/validate_cdm_figure8_labels.py
 
-Some programs perform exhaustive enumeration and may take substantial time. Inspect their output and exit status. A printed diagnostic summary alone should not be interpreted as a passing assertion.
+Some programs perform exhaustive enumeration and may take substantial time. Review each program's reported checks and exit status.
 
 ## Archived data
 
@@ -48,8 +48,8 @@ The data/ directory contains selected records for general chordal instances, CDM
 
 The systematic high-beta experiments and the supplementary compact-score stress test are separate experiment groups.
 
-Archived data should not be overwritten when running new experiments. New runs should record their parameters, software environment, and output provenance.
+Preserve archived data when running new experiments. Record the parameters, software environment, and output provenance for new runs.
 
-## Performance interpretation
+## Performance measurements
 
-Benchmark results depend on instance construction, execution order, instrumentation, hardware, and memory limits. Single-run measurements or measurements collected with memory tracing should be reported with their experimental protocol, not as universal speedup guarantees.
+Benchmark results depend on instance construction, execution order, instrumentation, hardware, and memory limits. Report measurements together with the experimental protocol used to obtain them.
